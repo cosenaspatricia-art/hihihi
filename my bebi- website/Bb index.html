@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>To my Bebi — A Little Gift ✨</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fffdfb;
+      --accent: #f6d7d9;
+      --muted: #6b6b6b;
+      --card: #ffffff;
+      --radius: 14px;
+      --maxw: 820px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:'Open Sans', sans-serif; background:var(--bg); color:#222; line-height:1.6;}
+
+    #lock-screen{
+      position: fixed; inset:0; background: linear-gradient(135deg,#f6d7d9,#f3e9e9);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:1000; text-align:center;
+    }
+    #lock-screen h1{font-family:'Playfair Display', serif; font-size:36px; color:#b85b70; margin-bottom:10px;}
+    #lock-screen p{color:#444; margin-bottom:20px;}
+    #passcode-input{padding:12px; border-radius:8px; border:1px solid #ccc; font-size:16px; margin-bottom:12px; text-align:center;}
+    #unlock-btn{background:#b85b70; color:white; border:none; padding:12px 24px; font-size:16px; border-radius:30px; cursor:pointer; transition:0.3s;}
+    #unlock-btn:hover{background:#a04960;}
+    #error-msg{color:red; margin-top:10px; font-size:14px; display:none;}
+
+    #main-content{opacity:0; pointer-events:none; transition:opacity 1s ease;}
+    #main-content.unlocked{opacity:1; pointer-events:auto;}
+
+    header{text-align:center; padding:60px 20px;}
+    header h1{font-family:'Playfair Display', serif; font-size:38px; margin:0; color:#b85b70;}
+    header p{color:var(--muted);}
+    section{max-width:var(--maxw); margin:0 auto; padding:50px 20px;}
+    h2{font-family:'Playfair Display', serif; font-size:28px; margin-bottom:20px; color:#2b2b2b;}
+    .card{background:var(--card); padding:24px; border-radius:var(--radius); box-shadow:0 6px 16px rgba(30,30,30,0.05);}
+    .letter{white-space:pre-wrap; font-size:16px;}
+    .music{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+    footer{text-align:center; padding:40px 20px; color:var(--muted); font-size:13px;}
+    .hearts{pointer-events:none; position:fixed; left:0; top:0; width:100%; height:100%;}
+    .heart{position:absolute; width:20px; height:20px;}
+    .heart:before, .heart:after{content:''; position:absolute; width:20px; height:20px; background:var(--accent); border-radius:50%}
+    .heart:before{left:10px;}
+    .heart:after{top:10px;}
+    .heart i{position:absolute; left:5px; top:5px; width:10px; height:10px; background:var(--accent); transform:rotate(45deg); border-radius:2px;}
+  </style>
+</head>
+<body>
+
+  <div id="lock-screen">
+    <h1>🔒 Enter Passcode</h1>
+    <p>Hint: A special date 💕</p>
+    <input type="password" id="passcode-input" placeholder="Enter passcode">
+    <button id="unlock-btn">Unlock</button>
+    <div id="error-msg">Incorrect passcode. Try again!</div>
+  </div>
+
+  <div id="main-content">
+    <header>
+      <h1>Hii, Bebi ✨</h1>
+      <p>A little surprise made just for you.</p>
+    </header>
+
+    <section id="letter">
+      <h2>Love Letter</h2>
+      <div class="card letter">
+            Hiii, Bebi! I miss you so much hehe. I created this website for you — a little appreciation to my loving suitor(wow)hahaha. Kidding aside... I made this site talaga for you to remind you how special you are to me. I know you're busy with your studies rigt now, but, still you make time for me, for us(for us??). Bebi, thank you for your patience, care, and love. Always remember that I am proud of you and I really admire your dedication and hard work. Take care of yourself po ha?!, don't forget to eat before pumasok, magdala ka na rin ng water. I hope you never get tired of waiting po. Mga 3 years sana? Kaya mo? jk HAHA. Marami pa akong gustong sabihin but maybe next time nalang when you're here in Palawan na po. Luv u, bebi!<br>
+        - Love, Pat
+      </div>
+    </section>
+
+    <section id="music">
+      <h2>Music</h2>
+      <div class="card music">
+        <iframe 
+          style="border-radius:12px" 
+          src="https://open.spotify.com/embed/track/2VMhO32IsyhshnUoKhjCBE?utm_source=generator" 
+          width="100%" 
+          height="80" 
+          frameborder="0" 
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <footer>
+      Made with ❤ — Edit this file to change text and music.
+    </footer>
+
+    <div class="hearts"></div>
+  </div>
+
+  <script>
+    const unlockBtn = document.getElementById('unlock-btn');
+    const lockScreen = document.getElementById('lock-screen');
+    const mainContent = document.getElementById('main-content');
+    const passInput = document.getElementById('passcode-input');
+    const errorMsg = document.getElementById('error-msg');
+
+    const correctPass = "050699";
+
+    unlockBtn.addEventListener('click', () => {
+      if (passInput.value === correctPass) {
+        lockScreen.style.display = 'none';
+        mainContent.classList.add('unlocked');
+      } else {
+        errorMsg.style.display = 'block';
+        passInput.value = "";
+      }
+    });
+
+    function startHearts(){
+      const container = document.querySelector('.hearts');
+      if(!container) return;
+      for(let i=0;i<10;i++){
+        createHeart(i*800);
+      }
+      function createHeart(delay){
+        setTimeout(()=>{
+          const h=document.createElement('div');
+          h.className='heart';
+          const size = 10 + Math.random()*24;
+          h.style.width = size+'px';
+          h.style.height = size+'px';
+          h.style.left = (5+Math.random()*90)+'%';
+          h.style.top = '100%';
+          h.style.opacity = 0.7;
+          h.animate([{transform:'translateY(0)',opacity:0.7},{transform:'translateY(-120vh)',opacity:0}],{duration:6000+Math.random()*3000,easing:'ease-out'});
+          container.appendChild(h);
+          setTimeout(()=>h.remove(),7000);
+          setTimeout(()=>createHeart(1200+Math.random()*2500),1200+Math.random()*2500);
+        },delay);
+      }
+    }
+    startHearts();
+  </script>
+</body>
+</html>
